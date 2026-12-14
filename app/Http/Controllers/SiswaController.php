@@ -19,7 +19,7 @@ class SiswaController extends Controller
         $siswa = Siswa::when($r->search, function ($query) use ($r) {
             $query->where('nama_lengkap', 'LIKE', '%'.$r->search.'%')
             ->orWhere('nomor_induk', 'LIKE', '%'.$r->search.'%');
-        })->paginate(8)->all();
+        })->latest()->get();
         return view('siswa.index', compact('siswa'));
     }
 

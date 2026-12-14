@@ -1,31 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selamat Datang</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @include('siswa.partials.style')
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark sk-bar">
-    <div class="container">
-        <a class="sk-brand" href="{{ route('siswa.index') }}">
-            <span class="sk-brand-mark">S</span>
-            <span>Data Siswa</span>
-        </a>
-        <button class="navbar-toggler sk-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="menu">
-            <div class="navbar-nav ms-auto">
-                <a href="{{  route('home')  }}" class="sk-navlink">Home</a>
-                <a href="{{ route('siswa.index') }}" class="sk-navlink {{ request()->routeIs('siswa.*') ? 'is-active' : '' }}">Siswa</a>
-                <form action="{{  route('logout')  }}" method="post">
-                    <button type="submit" class="bg-transparent " style="color:#c3cad0; border: none;">Logout</button>
-                </form>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('siswa.index') }}">Data Siswa</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a href="{{ route('home') }}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('siswa.index') }}" class="nav-link {{ request()->routeIs('siswa.*') ? 'active' : '' }}">Siswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <form action="{{ route('logout') }}" method="post" class="m-0">@csrf
+                            <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                        </form>
+                    </li>
+                </ul>
             </div>
         </div>
-    </div>
-</nav>
-    <h1 class="text-center">Selamat Datang {{  $siswa->nama_lengkap  }}</h1>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="text-center">Selamat Datang {{ $siswa->nama_lengkap }}</h1>
+    </main>
 </body>
 </html>

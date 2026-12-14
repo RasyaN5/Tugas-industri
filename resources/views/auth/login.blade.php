@@ -1,46 +1,45 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @include('siswa.partials.style')
 </head>
-<body class="sk">
+<body class="bg-light">
     @include('siswa.navbar.nav')
-<main class="container" style="min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 0">
-    <a class="sk-brand sk-brand-dark mb-4" href="{{ url('/') }}">
-        <span class="sk-brand-mark">S</span>
-        <span>Data Siswa</span>
-    </a>
 
-    <div class="sk-panel" style="width:100%;max-width:420px">
-        <div class="sk-panel-head">
-            <div>
-                <h1 class="sk-title sk-title-sm">Login</h1>
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h1 class="h4 mb-0">Login</h1>
+                    </div>
+                    <form action="{{ route('login') }}" method="post">@csrf
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" placeholder="nama@email.com" autocomplete="email" required autofocus>
+                                @error('email')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Masukkan password" autocomplete="current-password" required>
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary w-100">Masuk</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-
-        <form action="{{ route('login') }}" method="post">@csrf
-            <div style="display:grid;gap:1rem;padding:1.5rem">
-                <div class="sk-field">
-                    <label class="sk-label" for="email">Email</label>
-                    <input type="email" id="email" name="email" value="{{ old('email') }}" class="sk-input" placeholder="nama@email.com" autocomplete="email" required autofocus>
-                    @error('email')
-                        <div class="small" style="color:var(--sk-danger)">{{ $message }}</div>
-                    @enderror
-                </div>
-                <div class="sk-field">
-                    <label class="sk-label" for="password">Password</label>
-                    <input type="password" id="password" name="password" class="sk-input" placeholder="Masukkan password" autocomplete="current-password" required>
-                    @error('password')
-                        <div class="small" style="color:var(--sk-danger)">{{ $message }}</div>
-                    @enderror
-                </div>
-            </div>
-            <div class="sk-panel-foot">
-                <button type="submit" class="sk-btn sk-btn-mark" style="width:100%">Masuk</button>
-            </div>
-        </form>
-    </div>
-</main>
+    </main>
 </body>
 </html>
