@@ -28,8 +28,8 @@ class SiswaController extends Controller
      */
     public function create()
     {
-
-        return view('siswa.create');
+        $si = Siswa::get();
+        return view('siswa.create',compact('si'));
     }
 
     /**

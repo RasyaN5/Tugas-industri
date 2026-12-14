@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tambah Siswa</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-light">
@@ -56,10 +53,10 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="jenis_kelamin" class="form-label">Jenis Kelamin</label>
-                                <select id="jenis_kelamin" name="jenis_kelamin" class="form-select @error('jenis_kelamin') is-invalid @enderror">
-                                    <option @readonly(true)>Jenis Kelamin</option>
-                                    <option value="L" @selected(strtoupper(old('jenis_kelamin') ?? '') == 'L')>Laki-Laki</option>
-                                    <option value="P" @selected(strtoupper(old('jenis_kelamin') ?? '') == 'P')>Perempuan</option>
+                                <select id="jenis_kelamin" name="jenis_kelamin" class="form-select">
+                                    <option disabled>Jenis Kelamin</option>
+                                    <option value="L" @selected((old('jenis_kelamin') ?? '') == 'L')>Laki-Laki</option>
+                                    <option value="P" @selected((old('jenis_kelamin') ?? '') == 'P')>Perempuan</option>
                                 </select>
                                 @error('jenis_kelamin')
                                     <div class="invalid-feedback">{{ $message }}</div>

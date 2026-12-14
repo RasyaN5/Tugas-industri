@@ -13,11 +13,12 @@ class RoleUser
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next,string ...$roles): Response
+    public function handle(Request $request, Closure $next,string ...$acc): Response
     {
-        // $sir = $request->user();
-
-        // if($sir->role == 'guru'){}
+    //     $user = $request->user();
+    // if (! $user || ! in_array($user->email, $acc)) {
+    //     return redirect()->route('shows');
+    // }
         return $next($request);
     }
 }
